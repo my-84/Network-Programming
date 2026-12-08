@@ -44,7 +44,7 @@ public class PaintCanvas extends JPanel implements MouseListener, MouseMotionLis
         /* <========= △３ ========== */
         } else if(p4.r5.isSelected()){  // 楕円
             mode = 2;
-            obj = new Ellips();
+            obj = new Ellipse();
         }
         /* ========== △３ =========> */
         /* <========= ☆１ ========== */

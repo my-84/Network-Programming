@@ -3,7 +3,7 @@ package enshu11;
 import java.awt.*;
 import java.awt.geom.*;
 
-public class Ellips extends Figure{
+public class Ellipse extends Figure{
     Ellipse2D f;
 
     @Override public void paint(Graphics2D g){ // 描画のための処理
