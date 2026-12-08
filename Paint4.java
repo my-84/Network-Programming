@@ -7,11 +7,11 @@ public class Paint4 extends JFrame {
     JButton clearBtn;
     JButton endBtn;
     ButtonGroup bg;
-    JRadioButton r1, r2, r3, r4;
-    /* ========== ☆１ ========== */
+    JRadioButton r1, r2, r3, r4, r5 /* △３ */;
+    /* <========= ☆１ ========== */
     ButtonGroup colorbg;
     JToggleButton c1, c2, c3, c4, c5, c6, c7;
-    /* ========== ☆１ ========== */
+    /* ========== ☆１ =========> */
 
     public static void main(String[] args) {
         Paint4 p = new Paint4();
@@ -26,21 +26,27 @@ public class Paint4 extends JFrame {
 
         JToolBar toolBar = new JToolBar(JToolBar.VERTICAL);
         toolBar.setFloatable(false);
-        /* ========== ☆１ ========== */
+        /* <========= ☆１ ========== */
         toolBar.setBackground(Color.LIGHT_GRAY);
-        /* ========== ☆１ ========== */
+        /* ========== ☆１ =========> */
 
         p.r1 = new JRadioButton("丸",true);
         p.r2 = new JRadioButton("円");
         p.r3 = new JRadioButton("四角");
         p.r4 = new JRadioButton("線");
+        /* <========= △３ ========== */
+        p.r5 = new JRadioButton("楕円");
+        /* ========== △３ =========> */
         p.bg = new ButtonGroup();
         p.bg.add(p.r1);
         p.bg.add(p.r2);
         p.bg.add(p.r3);
         p.bg.add(p.r4);
+        /* <========= △３ ========== */
+        p.bg.add(p.r5);
+        /* ========== △３ =========> */
 
-        /* ========== ☆１ ========== */
+        /* <========= ☆１ ========== */
         p.c1 = new JToggleButton("",true); // 赤
         p.c1.setBackground(new Color(0xff8989));
         p.c2 = new JToggleButton(""); // ピンク
@@ -71,7 +77,7 @@ public class Paint4 extends JFrame {
         p.c5.addActionListener(canvas);
         p.c6.addActionListener(canvas);
         p.c7.addActionListener(canvas);
-        /* ========== ☆１ ========== */
+        /* ========== ☆１ =========> */
 
         p.clearBtn = new JButton("消去");
         p.endBtn = new JButton("終了");
@@ -83,7 +89,10 @@ public class Paint4 extends JFrame {
         toolBar.add(p.r2);
         toolBar.add(p.r3);
         toolBar.add(p.r4);
-        /* ========== ☆１ ========== */
+        /* <========= △３ ========== */
+        toolBar.add(p.r5);
+        /* ========== △３ =========> */
+        /* <========= ☆１ ========== */
         toolBar.addSeparator(new Dimension(0,50));
 
         toolBar.add(p.c1);
@@ -143,7 +152,7 @@ public class Paint4 extends JFrame {
         p.c7.setOpaque(true);
 
         toolBar.addSeparator(new Dimension(0,70));
-        /* ========== ☆１ ========== */
+        /* ========== ☆１ =========> */
 
         toolBar.add(p.clearBtn);
         toolBar.add(p.endBtn);

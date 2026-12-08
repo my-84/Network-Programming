@@ -41,8 +41,13 @@ public class PaintCanvas extends JPanel implements MouseListener, MouseMotionLis
         } else if(p4.r4.isSelected()){  // 線
             mode = 2;
             obj = new Line();
+        /* <========= △３ ========== */
+        } else if(p4.r5.isSelected()){  // 楕円
+            mode = 2;
+            obj = new Ellips();
         }
-        /* ========== ☆１ ========== */
+        /* ========== △３ =========> */
+        /* <========= ☆１ ========== */
         // 色セレクタ
         if(p4.c1.isSelected()){
             obj.color = new Color(0xff8989);
@@ -59,7 +64,7 @@ public class PaintCanvas extends JPanel implements MouseListener, MouseMotionLis
         } else if(p4.c7.isSelected()){
             obj.color = Color.black;
         }
-        /* ========== ☆１ ========== */
+        /* ========== ☆１ =========> */
         if(obj != null){
             obj.moveto(x,y);
         }
