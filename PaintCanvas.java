@@ -8,8 +8,7 @@ import java.awt.geom.*;
 import java.io.*;
 
 // 描画キャンバス
-public class PaintCanvas extends JPanel implements MouseListener,
-                                                MouseMotionListener, ActionListener {
+public class PaintCanvas extends JPanel implements MouseListener, MouseMotionListener, ActionListener {
     Figure obj = null;
     double x, y;
     Paint4 p4;
@@ -29,6 +28,7 @@ public class PaintCanvas extends JPanel implements MouseListener,
 
         x = p.getX();
         y = p.getY();
+        // 図形セレクタ
         if(p4.r1.isSelected()){  // 丸
             mode = 1;
             obj = new Dot();
@@ -42,6 +42,24 @@ public class PaintCanvas extends JPanel implements MouseListener,
             mode = 2;
             obj = new Line();
         }
+        /* ========== ☆１ ========== */
+        // 色セレクタ
+        if(p4.c1.isSelected()){
+            obj.color = new Color(0xff8989);
+        } else if(p4.c2.isSelected()){
+            obj.color = new Color(0xff89ff);
+        } else if(p4.c3.isSelected()){
+            obj.color = new Color(0x8989ff);
+        } else if(p4.c4.isSelected()){
+            obj.color = new Color(0x89ffff);
+        } else if(p4.c5.isSelected()){
+            obj.color = new Color(0x89ff89);
+        } else if(p4.c6.isSelected()){
+            obj.color = new Color(0xffc489);
+        } else if(p4.c7.isSelected()){
+            obj.color = Color.black;
+        }
+        /* ========== ☆１ ========== */
         if(obj != null){
             obj.moveto(x,y);
         }
@@ -89,6 +107,16 @@ public class PaintCanvas extends JPanel implements MouseListener,
             objList.clear();
             repaint();
         }
+        /* ========== ☆１ ========== */
+        JToggleButton[] all = { p4.c1, p4.c2, p4.c3, p4.c4, p4.c5, p4.c6, p4.c7 };
+        for(int i = 0; i < all.length; i++){
+            if(all[i].isSelected()){
+                all[i].setBorder(BorderFactory.createLineBorder(Color.white, 2));
+            } else {
+                all[i].setBorder(BorderFactory.createLineBorder(Color.lightGray, 2));
+            }
+        }
+        /* ========== ☆１ ========== */
     }
 
     @Override protected void paintComponent(Graphics g) {
