@@ -112,7 +112,7 @@ public class PaintCanvas extends JPanel implements MouseListener, MouseMotionLis
             objList.clear();
             repaint();
         }
-        /* ========== ☆１ ========== */
+        /* <========= ☆１ ========== */
         JToggleButton[] all = { p4.c1, p4.c2, p4.c3, p4.c4, p4.c5, p4.c6, p4.c7 };
         for(int i = 0; i < all.length; i++){
             if(all[i].isSelected()){
@@ -121,7 +121,7 @@ public class PaintCanvas extends JPanel implements MouseListener, MouseMotionLis
                 all[i].setBorder(BorderFactory.createLineBorder(Color.lightGray, 2));
             }
         }
-        /* ========== ☆１ ========== */
+        /* ========== ☆１ =========> */
     }
 
     @Override protected void paintComponent(Graphics g) {
