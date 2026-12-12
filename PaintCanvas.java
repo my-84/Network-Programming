@@ -13,11 +13,15 @@ public class PaintCanvas extends JPanel implements MouseListener, MouseMotionLis
     double x, y;
     Paint4 p4;
     ArrayList<Figure> objList;   // 描画する全オブジェクトを管理する
+    ArrayList<Figure> undoList;  // ☆５
+    ArrayList<Figure> backup;    // ６
     int mode = 0;
 
     PaintCanvas(Paint4 p, String fname) {
         this.p4 = p;
         objList = new ArrayList<Figure>();
+        undoList = new ArrayList<Figure>();   // ☆５
+        backup = null;                        // ６
         addMouseListener(this);
         addMouseMotionListener(this);
         if(fname != null) load(fname);
@@ -93,6 +97,8 @@ public class PaintCanvas extends JPanel implements MouseListener, MouseMotionLis
         else if(mode == 2) obj.setWH(x - obj.x, y - obj.y);
         if(mode >= 1){
             objList.add(obj);
+            undoList.clear();   // ☆５
+            backup = null;      // ６
             obj = null;
         }
         mode = 0;
@@ -108,10 +114,37 @@ public class PaintCanvas extends JPanel implements MouseListener, MouseMotionLis
         if(e.getSource() == p4.endBtn) {   // 終了ボタン
             save("paint.dat");
             System.exit(0);
-        } else if(e.getSource() == p4.clearBtn){   // クリアボタン
+        } else if(e.getSource() == p4.clearBtn) {   // クリアボタン
+            /* <========= ６ ========== */
+            backup = new ArrayList<Figure>();
+            backup.addAll(objList);
+            /* ========== ☆１ =========> */
             objList.clear();
+            undoList.clear();   // ☆５
             repaint();
+        /* <========= ☆５ ========== */
+        } else if(e.getSource() == p4.undoBtn) {    // undoボタン（☆５）
+            /* <========= ６ ========== */
+            if(backup != null) {
+                objList.addAll(backup);
+                backup = null;
+                repaint();
+            /* ========== ６ =========> */
+            } else if(!objList.isEmpty()) {
+                undoList.add(objList.get(objList.size() - 1));
+                objList.remove(objList.size() - 1);
+                repaint();
+            }
+        /* ========== ☆５ =========> */
+        /* <========= ６ ========== */
+        } else if(e.getSource() == p4.redoBtn) {    // redoボタン（６）
+            if(!undoList.isEmpty()) {
+                objList.add(undoList.get(undoList.size() - 1));
+                undoList.remove(undoList.size() - 1);
+                repaint();
+            }
         }
+        /* ========== ６ =========> */
         /* <========= ☆１ ========== */
         JToggleButton[] all = { p4.c1, p4.c2, p4.c3, p4.c4, p4.c5, p4.c6, p4.c7 };
         for(int i = 0; i < all.length; i++){
