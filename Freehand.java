@@ -1,3 +1,4 @@
+// ☆１０
 package enshu11;
 
 import java.util.*;
