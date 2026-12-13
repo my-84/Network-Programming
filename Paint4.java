@@ -9,7 +9,7 @@ public class Paint4 extends JFrame {
     JButton undoBtn;    // ☆５
     JButton redoBtn;    // ６
     ButtonGroup bg;
-    JRadioButton r1, r2, r3, r4, r5, r6;    // △３, ☆１０
+    JRadioButton r1, r2, r3, r4, r5, r6, r7;    // △３, △４, ☆１０
     /* <========= ☆１ ========== */
     ButtonGroup colorbg;
     JToggleButton c1, c2, c3, c4, c5, c6, c7;
@@ -35,14 +35,16 @@ public class Paint4 extends JFrame {
         p.r3 = new JRadioButton("楕円");
         p.r4 = new JRadioButton("四角");
         p.r5 = new JRadioButton("線");    // △３
-        p.r6 = new JRadioButton("フリーハンド");    // ☆１０
+        p.r6 = new JRadioButton("折れ線");    // △４
+        p.r7 = new JRadioButton("フリーハンド");   // ☆１０
         p.bg = new ButtonGroup();
         p.bg.add(p.r1);
         p.bg.add(p.r2);
         p.bg.add(p.r3);
         p.bg.add(p.r4);
         p.bg.add(p.r5);     // △３
-        p.bg.add(p.r6);     // ☆１０
+        p.bg.add(p.r6);     // △４
+        p.bg.add(p.r7);     // ☆１０
 
         /* <========= ☆１ ========== */
         p.c1 = new JToggleButton("",true); // 赤
@@ -92,7 +94,8 @@ public class Paint4 extends JFrame {
         toolBar.add(p.r3);
         toolBar.add(p.r4);
         toolBar.add(p.r5);      // △３
-        toolBar.add(p.r6);      // ☆１０
+        toolBar.add(p.r6);      // △４
+        toolBar.add(p.r7);      // ☆１０
         /* <========= ☆１ ========== */
         toolBar.addSeparator(new Dimension(0,50));
 

@@ -14,5 +14,6 @@ public class Figure extends Coord {
         this.w = w;
         this.h = h;
     }
+    public void preview(Point2D.Double p){} // Polyline用（なにもしない）　△４
     public void addPoint(Point2D.Double p){} // Freehand用（なにもしない）　☆１０
 }

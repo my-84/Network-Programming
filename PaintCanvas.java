@@ -32,6 +32,27 @@ public class PaintCanvas extends JPanel implements MouseListener, MouseMotionLis
 
         x = p.getX();
         y = p.getY();
+
+        /* <========= △４ ========== */
+        // 折れ線作成中のとき
+        if (mode == 4) {
+        if (SwingUtilities.isRightMouseButton(e)) {   // 右クリックで終了
+            obj.preview(null);
+            objList.add(obj);
+            undoList.clear();
+            backup = null;
+            obj = null;
+            mode = 0;
+        } else {
+            obj.addPoint(new Point2D.Double(x, y));
+        }
+        repaint();
+        return;
+        }
+
+        if (SwingUtilities.isRightMouseButton(e)) return;   // 作成中でない右クリックは無視
+        /* ========== △４ =========> */
+
         // 図形セレクタ
         if(p4.r1.isSelected()){  // 丸
             mode = 1;
@@ -50,8 +71,14 @@ public class PaintCanvas extends JPanel implements MouseListener, MouseMotionLis
             mode = 2;
             obj = new Line();
         /* ========== △３ =========> */
+        /* <========= △４ ========== */
+        } else if(p4.r6.isSelected()){  // 折れ線
+            mode = 4;
+            obj = new Polyline();
+            obj.addPoint(new Point2D.Double(x, y));
+        /* ========== △４ =========> */
         /* <========= ☆１０ ========== */
-        } else if(p4.r6.isSelected()){  // フリーハンド
+        } else if(p4.r7.isSelected()){  // フリーハンド
             mode = 3;
             obj = new Freehand();
             obj.addPoint(new Point2D.Double(x, y));
@@ -99,6 +126,7 @@ public class PaintCanvas extends JPanel implements MouseListener, MouseMotionLis
     }
 
     @Override public void mouseReleased(MouseEvent e) {
+        if (mode == 4) return;  // 折れ線作成中は無効化（△４）
         Point2D p = e.getPoint();
 
         x = p.getX();
@@ -119,13 +147,21 @@ public class PaintCanvas extends JPanel implements MouseListener, MouseMotionLis
     @Override public void mouseEntered(MouseEvent e) {}
     @Override public void mouseExited(MouseEvent e) {}
     @Override public void mouseClicked(MouseEvent e) {}
-    @Override public void mouseMoved(MouseEvent e) {}
+    @Override public void mouseMoved(MouseEvent e) {
+        /* <========= △４ ========== */
+        if (mode == 4) {
+            obj.preview(new Point2D.Double(e.getX(), e.getY()));
+            repaint();
+        }
+        /* ========== △４ =========> */
+    }
 
     @Override public void actionPerformed(ActionEvent e){  //ボタン
         if(e.getSource() == p4.endBtn) {   // 終了ボタン
             save("paint.dat");
             System.exit(0);
         } else if(e.getSource() == p4.clearBtn) {   // クリアボタン
+            if(mode == 4) return;     // 折れ線作成中は無効化（△４）
             /* <========= ６ ========== */
             backup = new ArrayList<Figure>();
             backup.addAll(objList);
@@ -135,6 +171,7 @@ public class PaintCanvas extends JPanel implements MouseListener, MouseMotionLis
             repaint();
         /* <========= ☆５ ========== */
         } else if(e.getSource() == p4.undoBtn) {    // undoボタン（☆５）
+            if(mode == 4) return;     // 折れ線作成中は無効化（△４）
             /* <========= ６ ========== */
             if(backup != null) {
                 objList.addAll(backup);
@@ -149,6 +186,7 @@ public class PaintCanvas extends JPanel implements MouseListener, MouseMotionLis
         /* ========== ☆５ =========> */
         /* <========= ６ ========== */
         } else if(e.getSource() == p4.redoBtn) {    // redoボタン（６）
+            if(mode == 4) return;     // 折れ線作成中は無効化（△４）
             if(!undoList.isEmpty()) {
                 objList.add(undoList.get(undoList.size() - 1));
                 undoList.remove(undoList.size() - 1);
