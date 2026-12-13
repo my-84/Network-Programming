@@ -118,7 +118,7 @@ public class PaintCanvas extends JPanel implements MouseListener, MouseMotionLis
             /* <========= ６ ========== */
             backup = new ArrayList<Figure>();
             backup.addAll(objList);
-            /* ========== ☆１ =========> */
+            /* ========== ６ =========> */
             objList.clear();
             undoList.clear();   // ☆５
             repaint();
