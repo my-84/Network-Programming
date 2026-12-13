@@ -39,18 +39,24 @@ public class PaintCanvas extends JPanel implements MouseListener, MouseMotionLis
         } else if(p4.r2.isSelected()){  // 円
             mode = 2;
             obj = new Circle();
-        } else if(p4.r3.isSelected()){  // 四角
-            mode = 2;
-            obj = new Rect();
-        } else if(p4.r4.isSelected()){  // 線
-            mode = 2;
-            obj = new Line();
-        /* <========= △３ ========== */
-        } else if(p4.r5.isSelected()){  // 楕円
+        } else if(p4.r3.isSelected()){  // 楕円
             mode = 2;
             obj = new Ellipse();
-        }
+        } else if(p4.r4.isSelected()){  // 四角
+            mode = 2;
+            obj = new Rect();
+        /* <========= △３ ========== */
+        } else if(p4.r5.isSelected()){  // 線
+            mode = 2;
+            obj = new Line();
         /* ========== △３ =========> */
+        /* <========= ☆１０ ========== */
+        } else if(p4.r6.isSelected()){  // フリーハンド
+            mode = 3;
+            obj = new Freehand();
+            obj.addPoint(new Point2D.Double(x, y));
+        }
+        /* ========== ☆１０ =========> */
         /* <========= ☆１ ========== */
         // 色セレクタ
         if(p4.c1.isSelected()){
@@ -84,7 +90,11 @@ public class PaintCanvas extends JPanel implements MouseListener, MouseMotionLis
             obj.moveto(x, y);
         } else if(mode == 2){
             obj.setWH(x - obj.x, y - obj.y);   // 幅と高さの設定
+        /* <========= ☆１０ ========== */
+        } else if(mode == 3){
+            obj.addPoint(new Point2D.Double(x, y));
         }
+        /* ========== ☆１０ =========> */
         repaint();
     }
 
@@ -95,6 +105,7 @@ public class PaintCanvas extends JPanel implements MouseListener, MouseMotionLis
         y = p.getY();
         if(mode == 1) obj.moveto(x, y);
         else if(mode == 2) obj.setWH(x - obj.x, y - obj.y);
+        else if(mode == 3) obj.addPoint(new Point2D.Double(x, y));   // ☆１０
         if(mode >= 1){
             objList.add(obj);
             undoList.clear();   // ☆５

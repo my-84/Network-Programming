@@ -1,6 +1,7 @@
 package enshu11;
 
 import java.awt.*;
+import java.awt.geom.*;   // ☆１０
 
 public class Figure extends Coord {
     Color color;
@@ -13,4 +14,5 @@ public class Figure extends Coord {
         this.w = w;
         this.h = h;
     }
+    public void addPoint(Point2D.Double p){} // Freehand用（なにもしない）　☆１０
 }
