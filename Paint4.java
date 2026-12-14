@@ -32,17 +32,17 @@ public class Paint4 extends JFrame {
 
         p.r1 = new JRadioButton("丸",true);
         p.r2 = new JRadioButton("円");
-        p.r3 = new JRadioButton("楕円");
+        p.r3 = new JRadioButton("楕円");    // △３
         p.r4 = new JRadioButton("四角");
-        p.r5 = new JRadioButton("線");    // △３
+        p.r5 = new JRadioButton("線");
         p.r6 = new JRadioButton("折れ線");    // △４
         p.r7 = new JRadioButton("フリーハンド");   // ☆１０
         p.bg = new ButtonGroup();
         p.bg.add(p.r1);
         p.bg.add(p.r2);
-        p.bg.add(p.r3);
+        p.bg.add(p.r3);     // △３
         p.bg.add(p.r4);
-        p.bg.add(p.r5);     // △３
+        p.bg.add(p.r5);
         p.bg.add(p.r6);     // △４
         p.bg.add(p.r7);     // ☆１０
 
@@ -91,13 +91,13 @@ public class Paint4 extends JFrame {
 
         toolBar.add(p.r1);
         toolBar.add(p.r2);
-        toolBar.add(p.r3);
+        toolBar.add(p.r3);      // △３
         toolBar.add(p.r4);
-        toolBar.add(p.r5);      // △３
+        toolBar.add(p.r5);
         toolBar.add(p.r6);      // △４
         toolBar.add(p.r7);      // ☆１０
         /* <========= ☆１ ========== */
-        toolBar.addSeparator(new Dimension(0,50));
+        toolBar.addSeparator(new Dimension(0,40));   // 軽微な見た目の調整
 
         toolBar.add(p.c1);
         p.c1.setMaximumSize(new Dimension(20, 20));
@@ -155,13 +155,15 @@ public class Paint4 extends JFrame {
         p.c7.setContentAreaFilled(false);
         p.c7.setOpaque(true);
 
-        toolBar.addSeparator(new Dimension(0,70));
+        toolBar.addSeparator(new Dimension(0,40));   // 軽微な見た目の調整
         /* ========== ☆１ =========> */
 
-        toolBar.add(p.clearBtn);
-        toolBar.add(p.endBtn);
         toolBar.add(p.undoBtn);     // ☆５
         toolBar.add(p.redoBtn);     // ６
+        toolBar.addSeparator(new Dimension(0,15));   // 軽微な見た目の調整
+        toolBar.add(p.clearBtn);                                   // 軽微な見た目の調整
+        toolBar.addSeparator(new Dimension(0,15));   // 軽微な見た目の調整
+        toolBar.add(p.endBtn);                                     // 軽微な見た目の調整
 
         p.getContentPane().add(toolBar, BorderLayout.EAST);
         p.getContentPane().add(canvas, BorderLayout.CENTER);
